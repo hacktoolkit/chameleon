@@ -1,0 +1,100 @@
+{
+  "sites": {
+    "g2.com": {
+      "protection": "high",
+      "methods": ["wayback", "stealth"],
+      "selectors": {
+        "reviews": ".review-content",
+        "rating": ".star-rating",
+        "title": ".product-name"
+      },
+      "notes": "Uses Cloudflare + DataDome. Very aggressive bot detection."
+    },
+    "capterra.com": {
+      "protection": "high",
+      "methods": ["wayback", "stealth"],
+      "selectors": {
+        "reviews": ".review-text",
+        "rating": ".overall-rating"
+      },
+      "notes": "Uses Cloudflare. Aggressive bot detection."
+    },
+    "indeed.com": {
+      "protection": "high",
+      "methods": ["wayback", "stealth"],
+      "selectors": {
+        "reviews": ".review-content",
+        "rating": ".cmp-Review-rating"
+      },
+      "notes": "Uses DataDome. Detects headless browsers."
+    },
+    "softwareadvice.com": {
+      "protection": "high",
+      "methods": ["wayback", "stealth"],
+      "selectors": {
+        "reviews": ".review-body"
+      },
+      "notes": "Owned by Gartner. Uses Cloudflare."
+    },
+    "trustpilot.com": {
+      "protection": "medium",
+      "methods": ["stealth", "basic"],
+      "selectors": {
+        "reviews": ".review-content__text",
+        "rating": ".star-rating"
+      },
+      "notes": "Moderate protection. Stealth usually works."
+    },
+    "yelp.com": {
+      "protection": "medium",
+      "methods": ["stealth", "wayback"],
+      "selectors": {
+        "reviews": ".comment__09f24__gu0rG",
+        "rating": ".i-stars"
+      },
+      "notes": "Uses rate limiting and some bot detection."
+    },
+    "glassdoor.com": {
+      "protection": "high",
+      "methods": ["wayback"],
+      "selectors": {
+        "reviews": ".reviewText"
+      },
+      "notes": "Requires login for full content. Very aggressive protection."
+    },
+    "crunchtime.com": {
+      "protection": "low",
+      "methods": ["basic", "stealth"],
+      "selectors": {
+        "testimonials": "blockquote",
+        "customers": ".customer-logo"
+      },
+      "notes": "Low protection. Basic fetch usually works."
+    },
+    "example.com": {
+      "protection": "none",
+      "methods": ["basic"],
+      "selectors": {},
+      "notes": "No protection. Good for testing."
+    }
+  },
+  "defaultMethods": ["basic", "stealth", "wayback"],
+  "protectionLevels": {
+    "none": {
+      "description": "No bot protection",
+      "recommendedMethods": ["basic"]
+    },
+    "low": {
+      "description": "Basic User-Agent checks only",
+      "recommendedMethods": ["basic"]
+    },
+    "medium": {
+      "description": "JavaScript challenges or rate limiting",
+      "recommendedMethods": ["stealth", "basic"]
+    },
+    "high": {
+      "description": "Advanced fingerprinting (Cloudflare, DataDome, etc.)",
+      "recommendedMethods": ["wayback", "stealth"]
+    }
+  }
+}
